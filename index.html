@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queen Chelitas - POS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- BANNER NEGRO: TEXTO – LOGO – ATIENDE -->
+  <!-- ============================================ -->
+  <header>
+    <div class="header-content">
+
+      <!-- IZQUIERDA -->
+      <span class="header-text left">Queen Chelitas</span>
+
+      <!-- CENTRO: LOGO GRANDE -->
+      <div class="header-logo">
+        <img src="img/logo1.jpg" alt="Queen Chelitas">
+      </div>
+
+      <!-- DERECHA -->
+      <span class="header-text right">
+        Atiende: <strong>Ken</strong>
+      </span>
+
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN: SELECCIÓN DE BEBIDAS -->
+  <!-- ============================================ -->
+  <section id="home-screen">
+
+    <h2>Bebidas Disponibles</h2>
+
+    <div id="bebidas-list" class="grid"></div>
+
+    <!-- BOTÓN FLOTANTE PARA PAGAR -->
+    <button id="btn-pagar" class="floating-btn" style="display:none;">
+      Pagar
+    </button>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN: PANTALLA DE PAGO -->
+  <!-- ============================================ -->
+  <section id="pago-screen" class="hidden">
+
+    <h2>Resumen de compra</h2>
+
+    <div id="resumen-carrito"></div>
+
+    <div class="pago-box">
+      <p><strong>Total a pagar:</strong> $<span id="total-pago">0</span></p>
+
+      <label>Monto recibido:</label>
+      <input id="monto-recibido" type="number" placeholder="Pago del cliente">
+
+      <p><strong>Cambio:</strong> $<span id="cambio-pago">0</span></p>
+    </div>
+
+    <button id="btn-generar-ticket" class="btn-main">
+      Generar Ticket
+    </button>
+
+    <button id="btn-regresar" class="btn-secondary">
+      Volver
+    </button>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- JS -->
+  <!-- ============================================ -->
+  <script src="script.js"></script>
+
+</body>
+</html>

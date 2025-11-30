@@ -1,0 +1,223 @@
+// ======================================================
+// BEBIDAS DEL SISTEMA
+// ======================================================
+const bebidas = [
+  {
+    nombre: "Michelada",
+    descripcion: "Cerveza preparada con limón y salsas.",
+    precio: 50,
+    img: "img/miche.jpg"
+  },
+  {
+    nombre: "Azulito",
+    descripcion: "Vodka + curaçao azul + limón.",
+    precio: 60,
+    img: "img/azulito.jpg"
+  },
+  {
+    nombre: "Cantarito",
+    descripcion: "Tequila + jugo de cítricos.",
+    precio: 70,
+    img: "img/cantarito.jpg"
+  },
+  {
+    nombre: "Barbie Queen",
+    descripcion: "Vodka rosa + fresa dulce.",
+    precio: 65,
+    img: "img/barbie.jpg"
+  }
+];
+
+let carrito = [];
+let totalArticulosBtn = 0; // ← AGREGADO: contador para botón pagar
+
+const bebidasList = document.getElementById("bebidas-list");
+const btnPagar = document.getElementById("btn-pagar");
+
+// Renderizar catálogo
+bebidas.forEach((b, i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <img src="${b.img}">
+    <h3>${b.nombre}</h3>
+    <p>${b.descripcion}</p>
+    <strong>$${b.precio}</strong>
+    <button onclick="agregar(${i})">Agregar</button>
+  `;
+  bebidasList.appendChild(card);
+});
+
+// Agregar al carrito
+function agregar(i) {
+  carrito.push(bebidas[i]);
+
+  // →→ AGREGADO: aumentar contador
+  totalArticulosBtn++;
+
+  // →→ AGREGADO: mostrar botón pagar con contador
+  btnPagar.style.display = "block";
+  btnPagar.textContent = `Pagar (${totalArticulosBtn})`;
+
+  // →→ AGREGADO: efecto de latido al agregar
+  btnPagar.classList.remove("pulse");
+  void btnPagar.offsetWidth; // reinicia animación
+  btnPagar.classList.add("pulse");
+}
+
+// Ir a pantalla de pago
+btnPagar.addEventListener("click", () => {
+  mostrarPago();
+});
+
+// Mostrar pago
+function mostrarPago() {
+  document.getElementById("home-screen").classList.add("hidden");
+  document.getElementById("pago-screen").classList.remove("hidden");
+
+  const resumen = document.getElementById("resumen-carrito");
+  resumen.innerHTML = "";
+
+  const agrupado = {};
+
+  carrito.forEach(b => {
+    if (!agrupado[b.nombre]) agrupado[b.nombre] = { precio: b.precio, cantidad: 0 };
+    agrupado[b.nombre].cantidad++;
+  });
+
+  let total = 0;
+
+  Object.keys(agrupado).forEach(nombre => {
+    const item = agrupado[nombre];
+    const subtotal = item.precio * item.cantidad;
+    total += subtotal;
+
+    resumen.innerHTML += `
+      <div class="resumen-item">
+        <strong>${nombre}</strong><br>
+        Cantidad: ${item.cantidad}<br>
+        Importe: $${subtotal}
+      </div>
+    `;
+  });
+
+  document.getElementById("total-pago").textContent = total;
+}
+
+// Calcular cambio
+document.getElementById("monto-recibido").addEventListener("input", () => {
+  const total = Number(document.getElementById("total-pago").textContent);
+  const pago = Number(document.getElementById("monto-recibido").value);
+
+  const cambio = pago > total ? pago - total : 0;
+  document.getElementById("cambio-pago").textContent = cambio;
+});
+
+// Regresar
+document.getElementById("btn-regresar").addEventListener("click", () => {
+  document.getElementById("pago-screen").classList.add("hidden");
+  document.getElementById("home-screen").classList.remove("hidden");
+});
+
+// ======================================================
+// GENERAR TICKET PROFESIONAL
+// ======================================================
+document.getElementById("btn-generar-ticket").addEventListener("click", () => {
+
+  const total = Number(document.getElementById("total-pago").textContent);
+  const pago = Number(document.getElementById("monto-recibido").value);
+  const cambio = Number(document.getElementById("cambio-pago").textContent);
+  const fecha = new Date().toLocaleString();
+  const mesero = "Ken";
+
+  // FOLIO CONSECUTIVO
+  let folioActual = Number(localStorage.getItem("folio_hdc")) || 1;
+  const folio = `HDC-${folioActual}`;
+  localStorage.setItem("folio_hdc", folioActual + 1);
+
+  // Agrupar bebidas
+  const resumen = {};
+  carrito.forEach(b => {
+    if (!resumen[b.nombre]) resumen[b.nombre] = { precio: b.precio, cantidad: 0 };
+    resumen[b.nombre].cantidad++;
+  });
+
+  // Construcción de filas estilo ticket profesional
+  let productosHTML = `
+    <div style="font-size:13px; margin-top:10px;">
+      <div style="display:flex; justify-content:space-between; font-weight:bold; border-bottom:1px solid #000; padding-bottom:3px;">
+        <span>Cant.</span>
+        <span>Descripción</span>
+        <span>Total</span>
+      </div>
+  `;
+
+  let totalArticulos = 0;
+
+  Object.keys(resumen).forEach(nombre => {
+    const item = resumen[nombre];
+    const subtotal = (item.precio * item.cantidad).toFixed(2);
+    totalArticulos += item.cantidad;
+
+    productosHTML += `
+      <div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dotted #aaa;">
+        <span>${item.cantidad}</span>
+        <span>${nombre}</span>
+        <span>$${subtotal}</span>
+      </div>
+    `;
+  });
+
+  productosHTML += `</div>`;
+
+  // Ticket HTML profesional alineado
+  let contenido = `
+    <div style="font-family: monospace; width: 280px; padding: 10px;">
+
+      <div style="text-align:center;">
+        <img src="img/logo.png" width="100" style="margin-bottom:10px;">
+      </div>
+
+      <div style="text-align:center; font-weight:bold; font-size:15px;">
+        QUEEN CHELITAS
+      </div>
+
+      <div style="text-align:center; font-size:12px; margin-bottom:10px;">
+        Calle 6 Esq. Av. 34, Nuevo Toxpan<br>
+        Córdoba, Veracruz<br>
+        Tel: 271 245 3994
+      </div>
+
+      <div style="font-size:12px; margin-bottom:10px;">
+        Cajero: ${mesero}<br>
+        Folio: ${folio}<br>
+        Fecha: ${fecha}<br>
+      </div>
+
+      <hr>
+
+      ${productosHTML}
+
+      <hr>
+
+      <div style="font-size:14px; margin-top:10px;">
+        <strong>Total artículos:</strong> ${totalArticulos}<br>
+        <strong>Total a pagar:</strong> $${total.toFixed(2)}<br>
+        <strong>Pago:</strong> $${pago.toFixed(2)}<br>
+        <strong>Cambio:</strong> $${cambio.toFixed(2)}<br>
+      </div>
+
+      <br>
+
+      <div style="text-align:center; font-size:14px; margin-top:10px;">
+        ¡GRACIAS POR TU PREFERENCIA!
+      </div>
+
+    </div>
+  `;
+
+  const ventana = window.open("", "", "width=300,height=600");
+  ventana.document.write(contenido);
+  
+  ventana.document.close();
+});

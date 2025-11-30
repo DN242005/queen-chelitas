@@ -6,25 +6,25 @@ const bebidas = [
     nombre: "Michelada",
     descripcion: "Cerveza preparada con limón y salsas.",
     precio: 50,
-    img: "img/miche.jpg"
+    img: "miche.jpg"
   },
   {
     nombre: "Azulito",
     descripcion: "Vodka + curaçao azul + limón.",
     precio: 60,
-    img: "img/azulito.jpg"
+    img: "azulito.jpg"
   },
   {
     nombre: "Cantarito",
     descripcion: "Tequila + jugo de cítricos.",
     precio: 70,
-    img: "img/cantarito.jpg"
+    img: "cantarito.jpg"
   },
   {
     nombre: "Barbie Queen",
     descripcion: "Vodka rosa + fresa dulce.",
     precio: 65,
-    img: "img/barbie.jpg"
+    img: "barbie.jpg"
   }
 ];
 
@@ -175,7 +175,7 @@ document.getElementById("btn-generar-ticket").addEventListener("click", () => {
     <div style="font-family: monospace; width: 280px; padding: 10px;">
 
       <div style="text-align:center;">
-        <img src="img/logo.png" width="100" style="margin-bottom:10px;">
+        <img src="logo.png" width="100" style="margin-bottom:10px;">
       </div>
 
       <div style="text-align:center; font-weight:bold; font-size:15px;">

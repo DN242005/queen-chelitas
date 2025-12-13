@@ -6,35 +6,37 @@ const bebidas = [
     nombre: "Michelada",
     descripcion: "Cerveza preparada con limón y salsas.",
     precio: 50,
-    img:src= "miche.jpg"
+    img: "img/miche.jpg"
   },
   {
     nombre: "Azulito",
     descripcion: "Vodka + curaçao azul + limón.",
     precio: 60,
-    img:src= "azulito.jpg"
+    img: "img/azulito.jpg"
   },
   {
     nombre: "Cantarito",
     descripcion: "Tequila + jugo de cítricos.",
     precio: 70,
-    img:src= "cantarito.jpg"
+    img: "img/cantarito.jpg"
   },
   {
     nombre: "Barbie Queen",
     descripcion: "Vodka rosa + fresa dulce.",
     precio: 65,
-    img:src= "barbie.jpg"
+    img: "img/barbie.jpg"
   }
 ];
 
 let carrito = [];
-let totalArticulosBtn = 0; // ← AGREGADO: contador para botón pagar
+let totalArticulosBtn = 0;
 
 const bebidasList = document.getElementById("bebidas-list");
 const btnPagar = document.getElementById("btn-pagar");
 
-// Renderizar catálogo
+// ======================================================
+// CATÁLOGO
+// ======================================================
 bebidas.forEach((b, i) => {
   const card = document.createElement("div");
   card.className = "card";
@@ -48,40 +50,40 @@ bebidas.forEach((b, i) => {
   bebidasList.appendChild(card);
 });
 
-// Agregar al carrito
+// ======================================================
+// CARRITO
+// ======================================================
 function agregar(i) {
   carrito.push(bebidas[i]);
-
-  // →→ AGREGADO: aumentar contador
   totalArticulosBtn++;
 
-  // →→ AGREGADO: mostrar botón pagar con contador
   btnPagar.style.display = "block";
   btnPagar.textContent = `Pagar (${totalArticulosBtn})`;
-
-  // →→ AGREGADO: efecto de latido al agregar
-  btnPagar.classList.remove("pulse");
-  void btnPagar.offsetWidth; // reinicia animación
-  btnPagar.classList.add("pulse");
 }
 
-// Ir a pantalla de pago
-btnPagar.addEventListener("click", () => {
-  mostrarPago();
-});
+// ======================================================
+// PANTALLA DE PAGO
+// ======================================================
+btnPagar.addEventListener("click", mostrarPago);
 
-// Mostrar pago
 function mostrarPago() {
   document.getElementById("home-screen").classList.add("hidden");
   document.getElementById("pago-screen").classList.remove("hidden");
+  renderResumen();
+}
 
+// ======================================================
+// RENDER RESUMEN (X EN LA ESQUINA)
+// ======================================================
+function renderResumen() {
   const resumen = document.getElementById("resumen-carrito");
   resumen.innerHTML = "";
 
   const agrupado = {};
-
   carrito.forEach(b => {
-    if (!agrupado[b.nombre]) agrupado[b.nombre] = { precio: b.precio, cantidad: 0 };
+    if (!agrupado[b.nombre]) {
+      agrupado[b.nombre] = { precio: b.precio, cantidad: 0 };
+    }
     agrupado[b.nombre].cantidad++;
   });
 
@@ -93,7 +95,23 @@ function mostrarPago() {
     total += subtotal;
 
     resumen.innerHTML += `
-      <div class="resumen-item">
+      <div class="resumen-item" style="position:relative;">
+        <button 
+          onclick="eliminarBebida('${nombre}')"
+          style="
+            position:absolute;
+            top:8px;
+            right:10px;
+            border:none;
+            background:transparent;
+            font-size:18px;
+            font-weight:bold;
+            color:#666;
+            cursor:pointer;
+          "
+          title="Eliminar"
+        >×</button>
+
         <strong>${nombre}</strong><br>
         Cantidad: ${item.cantidad}<br>
         Importe: $${subtotal}
@@ -104,45 +122,90 @@ function mostrarPago() {
   document.getElementById("total-pago").textContent = total;
 }
 
-// Calcular cambio
+// ======================================================
+// ELIMINAR BEBIDA
+// ======================================================
+function eliminarBebida(nombre) {
+  const index = carrito.findIndex(b => b.nombre === nombre);
+  if (index !== -1) {
+    carrito.splice(index, 1);
+    totalArticulosBtn--;
+  }
+
+  if (carrito.length === 0) {
+    btnPagar.style.display = "none";
+  } else {
+    btnPagar.textContent = `Pagar (${totalArticulosBtn})`;
+  }
+
+  renderResumen();
+}
+
+// ======================================================
+// CAMBIO
+// ======================================================
 document.getElementById("monto-recibido").addEventListener("input", () => {
   const total = Number(document.getElementById("total-pago").textContent);
   const pago = Number(document.getElementById("monto-recibido").value);
-
   const cambio = pago > total ? pago - total : 0;
   document.getElementById("cambio-pago").textContent = cambio;
 });
 
-// Regresar
+// ======================================================
+// VOLVER (NO BORRA)
+// ======================================================
 document.getElementById("btn-regresar").addEventListener("click", () => {
   document.getElementById("pago-screen").classList.add("hidden");
   document.getElementById("home-screen").classList.remove("hidden");
 });
 
 // ======================================================
-// GENERAR TICKET PROFESIONAL
+// FINALIZAR COMPRA
 // ======================================================
-document.getElementById("btn-generar-ticket").addEventListener("click", () => {
+document.getElementById("btn-finalizar-compra").addEventListener("click", () => {
+  if (carrito.length === 0) return alert("No hay productos en la compra");
 
+  generarTicket();
+  limpiarCompra();
+
+  document.getElementById("pago-screen").classList.add("hidden");
+  document.getElementById("home-screen").classList.remove("hidden");
+});
+
+// ======================================================
+// LIMPIAR COMPRA
+// ======================================================
+function limpiarCompra() {
+  carrito = [];
+  totalArticulosBtn = 0;
+
+  btnPagar.style.display = "none";
+  document.getElementById("resumen-carrito").innerHTML = "";
+  document.getElementById("total-pago").textContent = "0";
+  document.getElementById("monto-recibido").value = "";
+  document.getElementById("cambio-pago").textContent = "0";
+}
+
+// ======================================================
+// GENERAR TICKET (NO TOCADO)
+// ======================================================
+function generarTicket() {
   const total = Number(document.getElementById("total-pago").textContent);
   const pago = Number(document.getElementById("monto-recibido").value);
   const cambio = Number(document.getElementById("cambio-pago").textContent);
   const fecha = new Date().toLocaleString();
   const mesero = "Ken";
 
-  // FOLIO CONSECUTIVO
   let folioActual = Number(localStorage.getItem("folio_hdc")) || 1;
   const folio = `HDC-${folioActual}`;
   localStorage.setItem("folio_hdc", folioActual + 1);
 
-  // Agrupar bebidas
   const resumen = {};
   carrito.forEach(b => {
     if (!resumen[b.nombre]) resumen[b.nombre] = { precio: b.precio, cantidad: 0 };
     resumen[b.nombre].cantidad++;
   });
 
-  // Construcción de filas estilo ticket profesional
   let productosHTML = `
     <div style="font-size:13px; margin-top:10px;">
       <div style="display:flex; justify-content:space-between; font-weight:bold; border-bottom:1px solid #000; padding-bottom:3px;">
@@ -170,12 +233,10 @@ document.getElementById("btn-generar-ticket").addEventListener("click", () => {
 
   productosHTML += `</div>`;
 
-  // Ticket HTML profesional alineado
   let contenido = `
     <div style="font-family: monospace; width: 280px; padding: 10px;">
-
       <div style="text-align:center;">
-        <img src="logo.png" width="100" style="margin-bottom:10px;">
+        <img src="img/logo.png" width="100" style="margin-bottom:10px;">
       </div>
 
       <div style="text-align:center; font-weight:bold; font-size:15px;">
@@ -212,12 +273,10 @@ document.getElementById("btn-generar-ticket").addEventListener("click", () => {
       <div style="text-align:center; font-size:14px; margin-top:10px;">
         ¡GRACIAS POR TU PREFERENCIA!
       </div>
-
     </div>
   `;
 
   const ventana = window.open("", "", "width=300,height=600");
   ventana.document.write(contenido);
-  
   ventana.document.close();
-});
+}

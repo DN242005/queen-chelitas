@@ -96,7 +96,7 @@ function renderResumen() {
 
     resumen.innerHTML += `
       <div class="resumen-item" style="position:relative;">
-        <button 
+        <button
           onclick="eliminarBebida('${nombre}')"
           style="
             position:absolute;
@@ -187,7 +187,7 @@ function limpiarCompra() {
 }
 
 // ======================================================
-// GENERAR TICKET (NO TOCADO)
+// GENERAR TICKET (LOGO CORRECTO PARA MÓVIL)
 // ======================================================
 function generarTicket() {
   const total = Number(document.getElementById("total-pago").textContent);
@@ -236,7 +236,7 @@ function generarTicket() {
   let contenido = `
     <div style="font-family: monospace; width: 280px; padding: 10px;">
       <div style="text-align:center;">
-        <img src="img/logo.jpg" width="100" style="margin-bottom:10px;">
+        <img src="https://TU_USUARIO.github.io/TU_REPO/img/logo.jpg" width="100" style="margin-bottom:10px;">
       </div>
 
       <div style="text-align:center; font-weight:bold; font-size:15px;">

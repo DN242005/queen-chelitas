@@ -236,9 +236,7 @@ function generarTicket() {
   let contenido = `
     <div style="font-family: monospace; width: 280px; padding: 10px;">
       <div style="text-align:center;">
-        <img src="https://dn242005.github.io/queen-chelitas/img/logo.png" width="100" style="margin-bottom:10px;">
-
-
+        <img src="logo.png" width="100" style="margin-bottom:10px;">
       </div>
 
       <div style="text-align:center; font-weight:bold; font-size:15px;">

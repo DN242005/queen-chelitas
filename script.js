@@ -6,13 +6,13 @@ const bebidas = [
     nombre: "Michelada",
     descripcion: "Cerveza preparada con limón y salsas.",
     precio: 50,
-    img: "img/miche.jpg"
+    img: "miche.jpg"
   },
   {
     nombre: "Azulito",
     descripcion: "Vodka + curaçao azul + limón.",
     precio: 60,
-    img: "img/azulito.jpg"
+    img: "azulito.jpg"
   },
   {
     nombre: "Cantarito",

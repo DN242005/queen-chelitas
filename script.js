@@ -18,13 +18,13 @@ const bebidas = [
     nombre: "Cantarito",
     descripcion: "Tequila + jugo de cítricos.",
     precio: 70,
-    img: "img/cantarito.jpg"
+    img: "cantarito.jpg"
   },
   {
     nombre: "Barbie Queen",
     descripcion: "Vodka rosa + fresa dulce.",
     precio: 65,
-    img: "img/barbie.jpg"
+    img: "barbie.jpg"
   }
 ];
 

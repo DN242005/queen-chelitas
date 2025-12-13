@@ -173,3 +173,152 @@ h2 {
     height: 120px;
   }
 }
+/* ============================================ */
+/* BOTÓN ELIMINAR BEBIDA (❌) */
+/* ============================================ */
+.resumen-item button {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: #d80000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.resumen-item button:active {
+  transform: scale(0.9);
+}
+
+/* ============================================ */
+/* AJUSTE VISUAL DEL RESUMEN */
+/* ============================================ */
+.resumen-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* ============================================ */
+/* AJUSTE PANTALLA DE PAGO (ESCRITORIO) */
+/* ============================================ */
+
+#pago-screen {
+  max-width: 900px;          /* ancho controlado en escritorio */
+  margin: 30px auto;         /* centrado horizontal */
+  padding: 0 15px;           /* respiración lateral */
+}
+/* X pequeña en la esquina del cuadro */
+.resumen-item {
+  position: relative;
+}
+
+/* Anula cualquier estilo previo de botones dentro del resumen */
+.resumen-item .btn-remove {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+
+  width: auto;
+  height: auto;
+
+  color: #666;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.resumen-item .btn-remove:hover {
+  color: #d80000;
+}
+
+.resumen-item .btn-remove:active {
+  transform: scale(0.9);
+}
+/* ============================================ */
+/* SOLO ESCRITORIO: botones más compactos + hover */
+/* ============================================ */
+.btn-main,
+.btn-secondary {
+  width: 520px;          /* tamaño fijo elegante en escritorio */
+  max-width: 90%;
+  padding: 10px 14px;    /* más delgados */
+  border-radius: 8px;
+  font-size: 14px;       /* más compacto */
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.08s ease;
+}
+
+/* Hover: oscurece un poco */
+.btn-main:hover,
+.btn-secondary:hover {
+  filter: brightness(0.90);
+}
+
+/* Active: sensación de click */
+.btn-main:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Opcional: separa mejor los botones */
+.btn-main {
+  margin: 12px auto 8px;
+}
+
+.btn-secondary {
+  margin: 8px auto 18px;
+}
+/* ============================================ */
+/* BOTONES DE PAGO – ESCRITORIO (HORIZONTALES) */
+/* ============================================ */
+
+/* Contenedor de botones */
+#pago-screen {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px;
+  text-align: center;
+}
+
+/* Ambos botones en línea */
+#btn-finalizar-compra,
+#btn-regresar {
+  display: inline-block;
+  width: auto;                 /* ya no gigantes */
+  min-width: 160px;
+  padding: 8px 18px;           /* más pequeños */
+  font-size: 13px;
+  border-radius: 8px;
+  margin: 10px 6px;            /* separación horizontal */
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.08s ease;
+}
+
+/* Hover: oscurecer un poco */
+#btn-finalizar-compra:hover,
+#btn-regresar:hover {
+  filter: brightness(0.85);
+}
+
+/* Click */
+#btn-finalizar-compra:active,
+#btn-regresar:active {
+  transform: scale(0.97);
+}
+/* Input de monto recibido más grande (escritorio) */
+#monto-recibido {
+  width: 260px;
+  height: 38px;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+}
